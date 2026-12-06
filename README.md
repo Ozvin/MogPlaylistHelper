@@ -12,4 +12,6 @@
 1. 下载 `MogPlaylistHelper.zip`，解压到任意固定目录
 2. Dalamud 插件列表，添加本地插件，路径指向 `MogPlaylistHelper.dll`
 
-MIT
+## 在线安装
+添加仓库地址
+https://raw.githubusercontent.com/Ozvin/DalamudPlugin/main/repo.json
