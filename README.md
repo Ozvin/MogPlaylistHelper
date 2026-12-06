@@ -15,5 +15,5 @@
 ## 在线安装
 添加仓库地址
 ```
-https://raw.githubusercontent.com/用户/仓库/main/repo.json
+https://raw.githubusercontent.com/Ozvin/DalamudPlugin/main/repo.json
 ```
