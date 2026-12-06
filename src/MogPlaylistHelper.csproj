@@ -1,0 +1,68 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Library</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <AssemblyName>MogPlaylistHelper</AssemblyName>
+    <RootNamespace>MogPlaylistHelper</RootNamespace>
+    <UseWPF>false</UseWPF>
+    <UseWindowsForms>true</UseWindowsForms>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <!-- 把 NuGet 依赖一起输出，插件目录才能自包含 -->
+    <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <!-- 发布版不嵌入调试符号，避免把本机源码路径写进 DLL -->
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+    <Deterministic>true</Deterministic>
+  </PropertyGroup>
+
+  <!--
+    Dalamud 引用程序集目录。
+    优先级：命令行 -p:DalamudLibPath=...  >  环境变量 DALAMUD_LIB_PATH  >  build.ps1 自动探测。
+    直接 dotnet build 而未指定时会用下面的默认值，找不到会给出明确报错。
+  -->
+  <PropertyGroup>
+    <DalamudLibPath Condition="'$(DalamudLibPath)' == '' And '$(DALAMUD_LIB_PATH)' != ''">$(DALAMUD_LIB_PATH)</DalamudLibPath>
+    <DalamudLibPath Condition="'$(DalamudLibPath)' == ''">$(APPDATA)\XIVLauncherCN\addon\Hooks\dev</DalamudLibPath>
+  </PropertyGroup>
+
+  <Target Name="CheckDalamudLibPath" BeforeTargets="ResolveAssemblyReferences"
+          Condition="!Exists('$(DalamudLibPath)\Dalamud.dll')">
+    <Error Text="找不到 Dalamud 引用程序集：$(DalamudLibPath)&#10;请运行 build.ps1（会自动探测国服/国际服），或用 -p:DalamudLibPath=&quot;...\addon\Hooks\&lt;版本&gt;&quot; 指定。" />
+  </Target>
+
+  <ItemGroup>
+    <Reference Include="Dalamud">
+      <HintPath>$(DalamudLibPath)\Dalamud.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Dalamud.Bindings.ImGui">
+      <HintPath>$(DalamudLibPath)\Dalamud.Bindings.ImGui.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="FFXIVClientStructs">
+      <HintPath>$(DalamudLibPath)\FFXIVClientStructs.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- 与 VFXEditor 同版本，避免进程内程序集冲突 -->
+  <ItemGroup>
+    <PackageReference Include="NAudio.Core" Version="2.3.0" />
+    <PackageReference Include="NAudio.WinMM" Version="2.3.0" />
+    <PackageReference Include="NAudio.Vorbis" Version="1.5.0" />
+    <PackageReference Include="NVorbis" Version="0.10.4" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="MogPlaylistHelper.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+</Project>
+

@@ -1,0 +1,11 @@
+{
+  "Author": "Ozvin",
+  "Name": "Mog Playlist Helper",
+  "Punchline": "给弹琴唱歌音箱类音乐类MOD添加新曲目。",
+  "Description": "莫古歌单助手-轻松管理你Penumbra上的音乐类MOD\n一键新增 替换 删除 歌单里的音乐，导入后重载一下当前MOD。\n默认使用选择歌单里已经存在的第一个scd文件为底来进行操作，并不支持凭空给动作MOD加音乐！\n",
+  "InternalName": "MogPlaylistHelper",
+  "ApplicableVersion": "any",
+  "DalamudApiLevel": 15,
+  "Tags": ["Utility", "Audio", "Penumbra"],
+  "CategoryTags": ["utility"]
+}
